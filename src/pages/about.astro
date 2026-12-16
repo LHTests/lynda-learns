@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../utils';
+---
+
+<BaseLayout title="About" description="About Lynda Learns, a learning journal on AI, test automation and quality engineering.">
+  <header class="page-header">
+    <div class="container">
+      <h1>About <span class="gradient-text">Lynda Learns</span></h1>
+      <p class="lede">A learning journal for a curious Quality Engineer.</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="prose">
+      <p>
+        Hi, I'm Lynda. I'm a Quality Engineer, and I'm fascinated by how AI is changing the way we
+        build and test software.
+      </p>
+      <p>
+        This site is where I keep my notes: write-ups from the events I attend, what I'm learning,
+        and whatever I'm currently investigating in the world of AI and test automation.
+        Writing things down helps me think more clearly, and I hope it's useful to others who are
+        exploring the same questions.
+      </p>
+
+      <h2>What I'm interested in</h2>
+      <ul>
+        <li>
+          <strong>AI in software development and testing:</strong> how it can help us design,
+          automate, review and investigate, and where human judgement still matters most.
+        </li>
+        <li>
+          <strong>Test automation:</strong> keeping tests trustworthy, maintainable and meaningful,
+          especially when AI helps write them.
+        </li>
+        <li>
+          <strong>Learning experiences:</strong> creating ways for people in quality and engineering
+          roles to learn, experiment and share what they discover.
+        </li>
+      </ul>
+
+      <h2>A note on these posts</h2>
+      <p>
+        These are personal notes and opinions, not formal minutes or official guidance. Most of us
+        are still working out how to use AI well, so expect questions as well as conclusions. If I
+        have got something wrong, or you have tried something different, I'd love to hear about it.
+      </p>
+
+      <p><a href={url('writing/')}>Start with the latest writing →</a></p>
+    </div>
+  </div>
+</BaseLayout>

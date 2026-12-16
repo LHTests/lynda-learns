@@ -1,0 +1,123 @@
+---
+// Decorative illustration for the home page hero: a "test run" window with
+// passing checks and one caught bug, surrounded by floating AI/code motifs.
+// It is purely decorative, so it is hidden from screen readers.
+---
+
+<svg
+  class="hero-art"
+  viewBox="0 0 480 400"
+  role="presentation"
+  aria-hidden="true"
+  focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <linearGradient id="art-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d9488"></stop>
+      <stop offset="0.55" stop-color="#6d28d9"></stop>
+      <stop offset="1" stop-color="#db2777"></stop>
+    </linearGradient>
+  </defs>
+
+  <!-- soft background blob -->
+  <circle cx="250" cy="205" r="175" fill="url(#art-grad)" opacity="0.14"></circle>
+
+  <!-- network of nodes (top right) -->
+  <g class="float-b">
+    <g stroke="var(--violet)" stroke-width="2" opacity="0.6">
+      <line x1="372" y1="58" x2="420" y2="92"></line>
+      <line x1="420" y1="92" x2="404" y2="146"></line>
+      <line x1="372" y1="58" x2="330" y2="104"></line>
+      <line x1="330" y1="104" x2="404" y2="146"></line>
+    </g>
+    <circle cx="372" cy="58" r="9" fill="var(--violet)"></circle>
+    <circle cx="420" cy="92" r="6" fill="var(--accent)"></circle>
+    <circle cx="404" cy="146" r="8" fill="var(--teal)"></circle>
+    <circle cx="330" cy="104" r="5" fill="var(--amber)"></circle>
+  </g>
+
+  <!-- the test-run window -->
+  <g class="float-a">
+    <rect x="62" y="84" width="300" height="232" rx="18" fill="var(--surface)" stroke="var(--border)" stroke-width="2"></rect>
+    <path d="M62 102a18 18 0 0 1 18-18h264a18 18 0 0 1 18 18v22H62z" fill="var(--surface-2)"></path>
+    <circle cx="86" cy="104" r="5" fill="var(--accent)"></circle>
+    <circle cx="104" cy="104" r="5" fill="var(--amber)"></circle>
+    <circle cx="122" cy="104" r="5" fill="var(--teal)"></circle>
+
+    <!-- row 1: pass -->
+    <circle cx="92" cy="158" r="14" fill="var(--teal)"></circle>
+    <path d="M85 158l5 5 9-10" fill="none" stroke="var(--surface)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+    <rect x="120" y="150" width="190" height="16" rx="8" fill="var(--border)"></rect>
+
+    <!-- row 2: pass -->
+    <circle cx="92" cy="206" r="14" fill="var(--teal)"></circle>
+    <path d="M85 206l5 5 9-10" fill="none" stroke="var(--surface)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path>
+    <rect x="120" y="198" width="140" height="16" rx="8" fill="var(--border)"></rect>
+
+    <!-- row 3: bug caught -->
+    <circle cx="92" cy="254" r="14" fill="var(--accent)"></circle>
+    <path d="M86 248l12 12M98 248l-12 12" stroke="var(--surface)" stroke-width="3.2" stroke-linecap="round"></path>
+    <rect x="120" y="246" width="170" height="16" rx="8" fill="var(--border)"></rect>
+
+    <!-- summary line -->
+    <rect x="80" y="284" width="110" height="10" rx="5" fill="var(--primary)" opacity="0.55"></rect>
+  </g>
+
+  <!-- AI sparkle (top left) -->
+  <g class="float-c">
+    <path d="M70 40l7 19 19 7-19 7-7 19-7-19-19-7 19-7z" fill="var(--amber)"></path>
+    <path d="M112 22l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="var(--accent)" opacity="0.85"></path>
+  </g>
+
+  <!-- code chip (bottom right) -->
+  <g class="float-b">
+    <rect x="296" y="296" width="104" height="52" rx="14" fill="var(--primary)"></rect>
+    <text x="348" y="330" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="24" font-weight="700" fill="var(--surface)">&lt;/&gt;</text>
+  </g>
+
+  <!-- little dots -->
+  <circle cx="40" cy="250" r="6" fill="var(--violet)" opacity="0.5"></circle>
+  <circle cx="440" cy="250" r="4" fill="var(--amber)"></circle>
+  <circle cx="190" cy="360" r="5" fill="var(--teal)" opacity="0.6"></circle>
+</svg>
+
+<style>
+  .hero-art {
+    width: 100%;
+    height: auto;
+    max-width: 30rem;
+    overflow: visible;
+  }
+  .float-a,
+  .float-b,
+  .float-c {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .float-a {
+    animation: float 7s ease-in-out infinite;
+  }
+  .float-b {
+    animation: float 9s ease-in-out -3s infinite;
+  }
+  .float-c {
+    animation: float 6s ease-in-out -1.5s infinite;
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-9px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .float-a,
+    .float-b,
+    .float-c {
+      animation: none;
+    }
+  }
+</style>

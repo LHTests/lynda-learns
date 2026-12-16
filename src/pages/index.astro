@@ -1,0 +1,156 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import HeroArt from '../components/HeroArt.astro';
+import { events } from '../data/events';
+import { now } from '../data/now';
+import { formatDate, sortedPosts, url } from '../utils';
+
+const posts = sortedPosts(await getCollection('writing'));
+const latest = posts.slice(0, 6);
+
+// Upcoming events only (compared at build time), soonest first.
+const today = new Date().toISOString().slice(0, 10);
+const upcoming = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+const month = (d: string) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
+const day = (d: string) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', timeZone: 'UTC' });
+const year = (d: string) => d.slice(0, 4);
+
+const topics = [
+  {
+    title: 'AI in testing',
+    text: 'Where AI genuinely helps with test design, automation, review and failure investigation, and where it does not.',
+    color: 'var(--primary)',
+    icon: 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',
+  },
+  {
+    title: 'Events & community',
+    text: 'Notes and takeaways from roundtables, talks and conferences I attend, so the ideas do not get lost.',
+    color: 'var(--accent)',
+    icon: 'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M3 10h18 M8 3v4 M16 3v4',
+  },
+  {
+    title: 'Learning experiences',
+    text: 'Ideas for teaching and sharing quality engineering skills, from reusable skills to hands-on sessions.',
+    color: 'var(--violet)',
+    icon: 'M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.5 10.9c.7.6 1.1 1.4 1.1 2.1h4.8c0-.7.4-1.5 1.1-2.1A6 6 0 0 0 12 3z',
+  },
+  {
+    title: 'Current investigations',
+    text: 'Experiments in progress: what I tried, what worked, what did not, and what I would do next.',
+    color: 'var(--amber)',
+    icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M21 21l-5-5',
+  },
+];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">AI · Test automation · Quality engineering</p>
+        <h1>Learning out loud about <span class="gradient-text">AI and quality</span>.</h1>
+        <p>
+          I'm Lynda, a Quality Engineer. This is where I write up the events I attend, the things I'm
+          learning and the questions I'm investigating about AI and test automation.
+        </p>
+        <div class="button-row">
+          <a class="button button-primary" href={url('writing/')}>Read the writing</a>
+          <a class="button button-ghost" href={url('about/')}>About this site</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <HeroArt />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Latest writing</h2>
+        <a href={url('writing/')}>All writing →</a>
+      </div>
+      <ul class="card-grid">
+        {latest.map((post) => <PostCard post={post} />)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container split">
+      {
+        upcoming.length > 0 && (
+          <div>
+            <div class="section-head reveal">
+              <h2>Coming up</h2>
+            </div>
+            <ul class="event-list">
+              {upcoming.map((e) => (
+                <li class="reveal">
+                  <a class="event" href={e.url}>
+                    <time class="event-date" datetime={e.date}>
+                      <span class="event-month">{month(e.date)}</span>
+                      <span class="event-day">{day(e.date)}</span>
+                      <span class="event-year">{year(e.date)}</span>
+                    </time>
+                    <span class="event-body">
+                      <span class="event-title">{e.title}</span>
+                      <span class="event-meta">
+                        {e.organiser} · {e.time}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
+      <aside class="now-box reveal" aria-labelledby="now-heading">
+        <p class="now-label"><span class="now-dot" aria-hidden="true"></span> Currently exploring</p>
+        <h2 id="now-heading" class="visually-hidden">Currently exploring</h2>
+        <ul>
+          {now.items.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="now-updated">Updated {formatDate(new Date(`${now.updated}T00:00:00Z`))}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>What you'll find here</h2>
+      </div>
+      <div class="topic-grid">
+        {
+          topics.map((t) => (
+            <div class="topic reveal" style={`--topic-color: ${t.color}`}>
+              <span class="topic-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d={t.icon} />
+                </svg>
+              </span>
+              <h3>{t.title}</h3>
+              <p>{t.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { sortedPosts } from '../../utils';
+
+const posts = sortedPosts(await getCollection('writing'));
+---
+
+<BaseLayout title="Writing" description="All writing on AI, test automation and quality engineering.">
+  <header class="page-header">
+    <div class="container">
+      <h1>Writing</h1>
+      <p class="lede">Event notes, learnings and investigations. Newest first.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container">
+      <ul class="card-grid">
+        {posts.map((post) => <PostCard post={post} />)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
