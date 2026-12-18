@@ -20,6 +20,10 @@ const current = (section: string) =>
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
+    <!-- GitHub Pages does not support custom response headers for project sites.
+         This meta CSP restricts scripts and other resources, but cannot prevent framing. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -33,33 +37,27 @@ const current = (section: string) =>
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#0f766e" />
     <!-- Set the theme before first paint to avoid a flash -->
-    <script is:inline>
-      (function () {
-        var saved = localStorage.getItem('theme');
-        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
-      })();
-    </script>
+    <script is:inline src={url('theme.js')}></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="container">
-        <a class="brand" href={url()}>
+        <a class="brand" href={url()} aria-label={SITE_TITLE + ' – home'}>
           <img src={url('favicon.svg')} alt="" width="32" height="32" />
           <span>{SITE_TITLE}</span>
         </a>
         <nav class="nav" aria-label="Main">
           <a href={url('writing/')} aria-current={current('writing')}>Writing</a>
           <a href={url('about/')} aria-current={current('about')}>About</a>
-          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
             🌓
           </button>
         </nav>
       </div>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
 
@@ -71,13 +69,5 @@ const current = (section: string) =>
         </span>
       </div>
     </footer>
-
-    <script is:inline>
-      document.getElementById('theme-toggle').addEventListener('click', function () {
-        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        document.documentElement.dataset.theme = next;
-        localStorage.setItem('theme', next);
-      });
-    </script>
   </body>
 </html>
