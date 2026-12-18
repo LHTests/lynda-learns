@@ -4,15 +4,17 @@ import { formatDate, readingTime, url } from '../utils';
 
 interface Props {
   post: CollectionEntry<'writing'>;
+  headingLevel?: 'h2' | 'h3';
 }
-const { post } = Astro.props;
+const { post, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
 const minutes = readingTime(post.body ?? '');
 ---
 
 <li class="reveal">
   <article class="card">
     <span class="pill pill-accent">{post.data.category}</span>
-    <h3><a href={url(`writing/${post.id}/`)}>{post.data.title}</a></h3>
+    <Heading class="card-title"><a href={url(`writing/${post.id}/`)}>{post.data.title}</a></Heading>
     <p>{post.data.description}</p>
     <div class="card-meta">
       <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
